@@ -1,0 +1,5 @@
+node_modules/
+build/
+test/review-*/
+.DS_Store
+dist/
