@@ -1,6 +1,6 @@
 {
   "name": "markedit-vector-pdf",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Export Markdown to high-fidelity vector PDF in MarkEdit: selectable text, CJK, KaTeX math, Mermaid diagrams and images, matching the preview.",
   "license": "MIT",
   "private": true,
@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "install-local": "node scripts/install-local.mjs",
-    "harness": "node scripts/harness.mjs"
+    "harness": "node scripts/harness.mjs",
+    "test": "node --test test/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

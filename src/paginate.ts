@@ -61,10 +61,16 @@ export function paginate(list: DisplayList, pageHeight: number): PageSlice[] {
     } else if (limit < docBottom) {
       // If the limit falls inside an unbreakable span, break before the span.
       const span = spans.find(s => s.top < limit - 0.01 && s.bottom > limit + 0.01);
-      if (span && span.top > start + minFill) {
+      // Content that fits on a page by itself moves to the next page whole, however empty that leaves
+      // this one, as long as real content (not only the padding of an enclosing box) comes before it.
+      const fitsOnPage = span !== undefined && span.bottom - span.top <= H - 0.5;
+      const contentBefore = span !== undefined && atoms.some(a => a.top >= start - 0.5 && a.bottom <= span.top + 0.5);
+      if (span && fitsOnPage && contentBefore && span.top > start + 0.5) {
+        end = span.top;
+      } else if (span && span.top > start + minFill) {
         end = span.top;
       } else if (span) {
-        // The span starting near the top doesn't fit even on its own page together with what's above;
+        // A span taller than a page (merged keep-with-next chains) near the top has to be split anyway;
         // try the latest span boundary after minFill, otherwise cut at the limit.
         const candidates = spans.filter(s => s.bottom > start + minFill && s.bottom <= limit).map(s => s.bottom);
         end = candidates.length > 0 ? Math.max(...candidates) : limit;
